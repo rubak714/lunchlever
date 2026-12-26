@@ -33,6 +33,23 @@ CREATE TABLE budgets (
     PRIMARY KEY (month, channel)
 );
 
+-- Free-text enquiries. The id comes from the sender, so sending one twice changes nothing.
+CREATE TABLE enquiries (
+    id TEXT PRIMARY KEY,
+    message TEXT NOT NULL,
+    result TEXT NOT NULL,           -- JSON: facts, matches, draft
+    state TEXT NOT NULL CHECK (state IN ('waiting', 'approved', 'rejected'))
+);
+
+-- What happened to an enquiry, and when. Rows are only ever added.
+CREATE TABLE audit (
+    id INTEGER PRIMARY KEY,
+    enquiry_id TEXT NOT NULL REFERENCES enquiries (id),
+    at TEXT NOT NULL,
+    action TEXT NOT NULL,
+    note TEXT NOT NULL
+);
+
 -- One row per real person: no test entries, and only the first time somebody fills in the form.
 CREATE VIEW people_leads AS
 SELECT * FROM leads

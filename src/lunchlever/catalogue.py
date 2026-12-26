@@ -13,7 +13,8 @@ STOP = set(
     "a an and are at can do for from in is it need needs of on or our please quote team that the "
     "to we with you your people office lunch days day week offer "
     "als am an auf bei bieten bitte das der die ein eine einen für haben im ist mit oder pro sie "
-    "tag suchen und uns unser unsere von wir zu büro mittagessen tage woche angebot personen".split()
+    "tag suchen und uns unser unsere von wir zu büro mittagessen tage woche angebot "
+    "personen".split()
 )
 
 

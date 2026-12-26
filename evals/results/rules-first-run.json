@@ -1,0 +1,67 @@
+{
+  "cases": 24,
+  "read_by": {
+    "rules": 24
+  },
+  "facts": {
+    "company_size": {
+      "right": 17,
+      "wrong": 1,
+      "missed": 5,
+      "invented": 1
+    },
+    "location": {
+      "right": 19,
+      "wrong": 1,
+      "missed": 4,
+      "invented": 0
+    },
+    "days_per_week": {
+      "right": 21,
+      "wrong": 0,
+      "missed": 3,
+      "invented": 0
+    },
+    "diets": {
+      "right": 23,
+      "wrong": 0,
+      "missed": 0,
+      "invented": 1
+    }
+  },
+  "right_product_in_top_3": [
+    14,
+    21
+  ],
+  "nothing_offered_when_nothing_fits": [
+    1,
+    3
+  ],
+  "failures": [
+    "D-02 company_size: missed, key 60, found None",
+    "D-02 location: missed, key Munich, found None",
+    "D-02 days_per_week: missed, key 2, found None",
+    "D-02 products: key ['P-02'], found []",
+    "D-04 days_per_week: missed, key 3, found None",
+    "D-05 company_size: missed, key 18, found None",
+    "D-06 location: missed, key Duisburg, found None",
+    "D-07 company_size: missed, key 40, found None",
+    "D-10 location: missed, key Mannheim, found None",
+    "D-13 company_size: missed, key 8, found None",
+    "D-13 products: key ['P-04'], found []",
+    "D-14 products: key ['P-01'], found []",
+    "D-15 products: key ['P-01'], found []",
+    "D-16 products: nothing fits, found ['P-06', 'P-04', 'P-02']",
+    "D-17 company_size: invented, key None, found 50",
+    "D-17 products: key ['P-02'], found []",
+    "D-18 company_size: missed, key 55, found None",
+    "D-19 company_size: wrong, key 45, found 100",
+    "D-19 location: wrong, key Cologne, found Bonn",
+    "D-19 days_per_week: missed, key 2, found None",
+    "D-19 products: key ['P-02'], found []",
+    "D-22 products: nothing fits, found ['P-03']",
+    "D-23 location: missed, key Dresden, found None",
+    "D-23 products: key ['P-02'], found ['P-01']",
+    "D-24 diets: invented, key None, found ['vegan']"
+  ]
+}

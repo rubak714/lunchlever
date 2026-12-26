@@ -6,7 +6,6 @@ import pytest
 
 anthropic = pytest.importorskip("anthropic")
 
-import httpx  # noqa: E402
 
 from lunchlever import reader  # noqa: E402
 from lunchlever.pipeline import process  # noqa: E402
@@ -43,7 +42,7 @@ def test_a_quote_that_claude_made_up_is_dropped():
     ("broken", "name"),
     [
         (
-            client(anthropic.APIConnectionError(request=httpx.Request("POST", "http://x"))),
+            client(anthropic.APIConnectionError(request=None)),
             "APIConnectionError",
         ),
         (client(None, stop_reason="refusal"), "ValueError"),

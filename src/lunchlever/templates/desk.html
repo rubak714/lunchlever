@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "parts.html" import status, state %}
+{% block main %}
+<h1>Enquiry desk</h1>
+<p class="lead">Each enquiry is read, checked against its own words and matched with the catalogue. Then it waits here for a person.</p>
+<form id="new" class="card">
+  <label for="message">New enquiry (invented text only, please)</label>
+  <textarea id="message" rows="3" maxlength="4000" required placeholder="We are 30 people in Dresden and need vegan lunch twice a week."></textarea>
+  <button>Draft a reply</button> <span id="problem" class="problem" role="alert"></span>
+</form>
+<h2>{{ rows | selectattr("state", "equalto", "waiting") | list | length }} waiting</h2>
+<ul class="rows">
+{% for row in rows %}
+  <li>
+    <a href="/enquiries/{{ row.id | urlencode }}">
+      <span class="id">{{ row.id }}</span>
+      <span class="say">{{ row.message }}</span>
+      <span class="chips">{{ status(row.result.status) }} {{ state(row.state) }}</span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}
+{% block script %}
+<script>
+document.getElementById("new").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const id = "W-" + Date.now().toString(36);
+  const row = await post("/api/enquiries", {id, message: document.getElementById("message").value}, document.getElementById("problem"));
+  if (row) location.href = "/enquiries/" + encodeURIComponent(row.id);
+});
+</script>
+{% endblock %}

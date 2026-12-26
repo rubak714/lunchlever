@@ -1,11 +1,11 @@
 [project]
 name = "lunchlever"
 version = "0.1.0"
-description = "An AI growth kit for workplace lunch: calculator, checked ad variants, experiments and a weekly report."
+description = "A growth workbench for a fictional lunch supplier: enquiries, calculator, ads, experiments, report."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-dependencies = []
+dependencies = ["flask>=3"]
 
 [project.optional-dependencies]
 ai = ["anthropic>=1.0"]

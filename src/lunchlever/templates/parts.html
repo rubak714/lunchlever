@@ -1,0 +1,7 @@
+{% macro status(value) -%}
+{% set names = {"not_qualified_yet": "not qualified yet", "needs_clarification": "needs clarification", "ready_for_review": "ready for review"} %}
+<span class="chip {{ value }}">{{ names.get(value, value) }}</span>
+{%- endmacro %}
+{% macro state(value) -%}
+<span class="chip {{ value }}">{{ {"approved": "✓ approved", "rejected": "✕ rejected"}.get(value, "waiting for a person") }}</span>
+{%- endmacro %}

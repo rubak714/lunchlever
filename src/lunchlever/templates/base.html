@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Enquiry desk{% endblock %} · LunchLever</title>
+<link rel="stylesheet" href="/site/assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">LunchLever</a>
+  <nav><a href="/">Enquiry desk</a><a href="/site/">Public pages</a></nav>
+</header>
+<p class="sample">Sample data. BrightLunch, its customers and its products are invented. Nothing is sent from here.</p>
+<main>{% block main %}{% endblock %}</main>
+<script>
+async function post(url, data, box) {
+  const answer = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+  const result = await answer.json();
+  if (!answer.ok) { box.textContent = result.error; return null; }
+  return result;
+}
+</script>
+{% block script %}{% endblock %}
+</body>
+</html>

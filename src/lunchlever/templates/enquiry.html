@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "parts.html" import status, state %}
+{% set r = row.result %}
+{% block title %}{{ row.id }}{% endblock %}
+{% block main %}
+<p><a href="/">All enquiries</a></p>
+<h1>{{ row.id }} <span class="chips">{{ status(r.status) }} {{ state(row.state) }}</span></h1>
+{% if r.status == "not_qualified_yet" %}
+<p class="note"><code>qualify_lead()</code> is still open, so the app does not say whether facts are missing. A person reads the enquiry.</p>
+{% endif %}
+<div class="two">
+  <section>
+    <h2>What they wrote</h2>
+    <blockquote>{{ row.message }}</blockquote>
+    <h2>Checked facts</h2>
+    <table>
+      <thead><tr><th>Fact</th><th>Value</th><th>Their words</th></tr></thead>
+      {% for name, label in [("company_size", "People"), ("location", "Place"), ("days_per_week", "Days a week"), ("diets", "Diets"), ("request", "Request")] %}
+      {% set item = r.facts[name] %}
+      <tr>
+        <th>{{ label }}</th>
+        {% if item %}
+        <td>{{ "see right" if name == "request" else item.value | join(", ") if name == "diets" else item.value }}</td><td>“{{ item.quote }}”</td>
+        {% else %}<td class="none" colspan="2">not stated</td>{% endif %}
+      </tr>
+      {% endfor %}
+    </table>
+    <p class="small">Read by: {{ r.reader }}.{% for d in r.dropped %} Dropped: {{ d }}.{% endfor %}</p>
+    <h2>Catalogue matches</h2>
+    {% for m in r.matches %}
+    {% set p = products[m.id] %}
+    <div class="match">
+      <span class="id">{{ m.id }}</span>
+      <div><strong>{{ p.name }}</strong>{% if not m.fits %} <span class="chip rejected">✕ only {{ p.min_people }} to {{ p.max_people }} people</span>{% endif %}
+      <p class="small">{{ p.text }}</p>
+      <p class="small">Matched words: {{ m.matched | join(", ") }} · catalogue {{ p.version }}</p></div>
+    </div>
+    {% else %}<p class="none">Nothing in the catalogue matches.</p>{% endfor %}
+  </section>
+  <section>
+    <h2>Draft reply</h2>
+    <pre class="draft">{{ r.draft }}</pre>
+    {% if row.state == "waiting" %}
+    <form id="decide" class="card">
+      <label for="reason">Why? (kept in the log)</label>
+      <input id="reason" maxlength="500" required>
+      <button value="approved">Approve</button>
+      <button value="rejected" class="quiet">Reject</button>
+      <span id="problem" class="problem" role="alert"></span>
+      <p class="small">Your decision is stored. No message leaves this app.</p>
+    </form>
+    {% endif %}
+    <h2>Log</h2>
+    <table>
+      {% for a in row.audit %}<tr><td class="time">{{ a.at[:16] | replace("T", " ") }} UTC</td><th>{{ a.action }}</th><td>{{ a.note }}</td></tr>{% endfor %}
+    </table>
+  </section>
+</div>
+{% endblock %}
+{% block script %}
+<script>
+document.getElementById("decide")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const data = {decision: event.submitter.value, reason: document.getElementById("reason").value};
+  if (await post({{ ("/api/enquiries/" ~ (row.id | urlencode) ~ "/decision") | tojson }}, data, document.getElementById("problem"))) location.reload();
+});
+</script>
+{% endblock %}

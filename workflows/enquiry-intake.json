@@ -1,0 +1,357 @@
+{
+  "id": "lunchleverIntake",
+  "name": "LunchLever: enquiry intake",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "run-by-hand",
+      "name": "Run by hand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "sample-enquiries",
+      "name": "Sample enquiries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ],
+      "parameters": {
+        "jsCode": "// Invented enquiries. The last one is empty on purpose, to show the error branch.\nreturn [\n  {id: \"N-01\", message: \"Our team of 80 in Bonn needs lunch three days a week; can you quote vegetarian options?\"},\n  {id: \"N-02\", message: \"Guten Tag, bieten Sie halal an? Wir sind 50 Personen in Hamburg.\"},\n  {id: \"N-03\", message: \"Do you have a fridge for people who work in shifts?\"},\n  {id: \"N-04\", message: \"\"},\n].map((json) => ({json}));"
+      }
+    },
+    {
+      "id": "ask-the-desk",
+      "name": "Ask the desk",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://lunchlever:7860/api/enquiries",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "what-does-the-desk-say",
+      "name": "What does the desk say?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        700,
+        200
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ready_for_review",
+                    "leftValue": "={{ $json.result.status }}",
+                    "rightValue": "ready_for_review",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "ready for review"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "needs_clarification",
+                    "leftValue": "={{ $json.result.status }}",
+                    "rightValue": "needs_clarification",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "needs clarification"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "not_qualified_yet",
+                    "leftValue": "={{ $json.result.status }}",
+                    "rightValue": "not_qualified_yet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "not qualified yet"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ready",
+      "name": "Ready",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a",
+              "name": "enquiry",
+              "value": "={{ $('Sample enquiries').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "b",
+              "name": "next_step",
+              "value": "All facts are there. Check the draft and decide at the desk.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "questions",
+      "name": "Questions",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        180
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a",
+              "name": "enquiry",
+              "value": "={{ $('Sample enquiries').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "b",
+              "name": "next_step",
+              "value": "=Facts are missing: {{ $json.result.missing.join(', ') }}. Check the questions in the draft.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "read-it-yourself",
+      "name": "Read it yourself",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        360
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a",
+              "name": "enquiry",
+              "value": "={{ $('Sample enquiries').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "b",
+              "name": "next_step",
+              "value": "qualify_lead() is still open. Read the enquiry and decide at the desk.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "refused",
+      "name": "Refused",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        560
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a",
+              "name": "enquiry",
+              "value": "={{ $('Sample enquiries').item.json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "b",
+              "name": "next_step",
+              "value": "=The desk refused it: {{ $json.error.message ?? $json.error }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "note",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        40
+      ],
+      "parameters": {
+        "content": "## Enquiry intake\nThe desk checks and drafts, n8n only sorts.\nSending the same enquiry twice changes nothing.",
+        "width": 360,
+        "height": 180
+      }
+    },
+    {
+      "id": "note-2",
+      "name": "Note 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1220,
+        160
+      ],
+      "parameters": {
+        "content": "## Nothing is sent\nEvery branch ends with a note for a person. There is no email node and no credential here.",
+        "width": 320,
+        "height": 180
+      }
+    }
+  ],
+  "connections": {
+    "Run by hand": {
+      "main": [
+        [
+          {
+            "node": "Sample enquiries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample enquiries": {
+      "main": [
+        [
+          {
+            "node": "Ask the desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask the desk": {
+      "main": [
+        [
+          {
+            "node": "What does the desk say?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What does the desk say?": {
+      "main": [
+        [
+          {
+            "node": "Ready",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Questions",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read it yourself",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

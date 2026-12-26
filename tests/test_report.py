@@ -50,3 +50,21 @@ def test_spend_is_the_same_in_every_table(db, week):
 def test_plan_is_split_by_days(week):
     linkedin = week["pace"][0]
     assert linkedin["expected"] == 780_000 * 20 // 31
+
+
+def test_alerts_name_what_is_off(week):
+    text = "\n".join(report.alerts(week))
+    assert "no Meta rows for 2026-12-16" in text
+    assert "LinkedIn is 7% over" in text
+    assert "Meta is 35% under" in text
+
+
+def test_the_text_has_one_line_per_experiment(week):
+    text = report.markdown(week)
+    assert "EXP-01 Calculator instead of a PDF guide:** SCALE" in text
+    assert "EXP-02 A question instead of a number in the headline:** KILL" in text
+    assert "EXP-03 English instead of German in Hamburg:** RUNNING" in text
+
+
+def test_no_result_is_not_a_price_of_zero():
+    assert report.price(10_000, 0) == "none yet"

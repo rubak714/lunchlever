@@ -1,6 +1,6 @@
 import pytest
 
-from lunchlever.leads import check, score
+from lunchlever.leads import check, follow_up, score
 
 GOOD = {
     "email": " Kim@Firma.example ",
@@ -64,3 +64,20 @@ def test_scores_and_reasons():
     )
     small = GOOD | {"people": 5, "start": "later", "city": "Bremen", "role": "other"}
     assert score(check(small)) == ("C", [])
+
+
+def test_no_consent_no_draft():
+    assert follow_up(check(GOOD | {"consent": False})) == []
+
+
+def test_drafts_use_the_numbers_and_the_language_of_the_lead():
+    first, second = follow_up(check(GOOD))
+    assert "Pauschalsteuer" in first["body"] and "Stopp" in second["body"]
+    english = follow_up(check(GOOD | {"lang": "en", "people": 40}))[0]["body"]
+    assert "5,154.75 €" in english and "474.75 €" in english
+
+
+def test_draft_over_the_limit_names_the_limit_and_no_total():
+    body = follow_up(check(GOOD | {"lang": "en", "price": 1500, "subsidy": 900}))[0]["body"]
+    assert "above the limit of 7.80 €" in body
+    assert "costs" not in body

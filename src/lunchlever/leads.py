@@ -75,3 +75,73 @@ def score(lead: dict) -> tuple[str, list[str]]:
     total = sum(p for p, _ in points)
     tier = "A" if total >= 5 else "B" if total >= 3 else "C"
     return tier, [reason for _, reason in points]
+
+
+def euros(cents: int, lang: str) -> str:
+    """1234567 becomes 12,345.67 € in English and 12.345,67 € in German."""
+    text = f"{cents / 100:,.2f}"
+    if lang == "de":
+        text = text.translate(str.maketrans(",.", ".,"))
+    return f"{text} €"
+
+
+def follow_up(lead: dict) -> list[dict]:
+    """Two email drafts with the lead's own numbers. No consent, no drafts."""
+    if not lead["consent"]:
+        return []  # section 7 (2) No. 2 UWG asks for express consent before an advertising email
+    year = tax.FACTS["default_year"]
+    cost = tax.calculate(year, *(lead[k] for k in ("people", "lunches", "price", "subsidy")))
+    lang = lead["lang"]
+
+    def money(cents: int) -> str:
+        return euros(cents, lang)
+
+    if lang == "de":
+        numbers = (
+            f"Ihr Zuschuss von {money(lead['subsidy'])} liegt über der Grenze von "
+            f"{money(cost['limit'])}. Dann zählt er ganz als Gehalt."
+            if cost["status"] == "over_limit"
+            else f"Für {lead['people']} Personen und {lead['lunches']} Mittagessen im Monat kostet "
+            f"Ihr Zuschuss {money(cost['total'])} pro Monat, davon "
+            f"{money(cost['flat_tax'] + cost['soli'])} Pauschalsteuer und Soli."
+        )
+        tip = f"Ohne Pauschalsteuer bleibt ein Zuschuss bis {money(cost['tax_free_up_to'])}."
+        return [
+            {
+                "day": 0,
+                "subject": "Ihre Zahlen aus dem Mittagsrechner",
+                "body": f"Guten Tag,\n\n{numbers}\n{tip}\n\nPasst das zu Ihrem Budget für "
+                f"{lead['company']}?\n\nAbmelden: Antworten Sie einfach mit Stopp.",
+            },
+            {
+                "day": 4,
+                "subject": f"Mittagessen in {lead['city']}: eine Frage",
+                "body": "Guten Tag,\n\nwas ist Ihnen beim Mittagessen im Team wichtiger: "
+                "feste Kosten oder freie Auswahl?\nEine kurze Antwort genügt, dann rechne ich "
+                "Ihnen genau diesen Fall aus.\n\nAbmelden: Antworten Sie einfach mit Stopp.",
+            },
+        ]
+    numbers = (
+        f"Your subsidy of {money(lead['subsidy'])} is above the limit of "
+        f"{money(cost['limit'])}. All of it then counts as salary."
+        if cost["status"] == "over_limit"
+        else f"For {lead['people']} people and {lead['lunches']} lunches a month, your subsidy "
+        f"costs {money(cost['total'])} a month, including "
+        f"{money(cost['flat_tax'] + cost['soli'])} flat tax and solidarity surcharge."
+    )
+    tip = f"A subsidy of up to {money(cost['tax_free_up_to'])} needs no flat tax."
+    return [
+        {
+            "day": 0,
+            "subject": "Your numbers from the lunch calculator",
+            "body": f"Hello,\n\n{numbers}\n{tip}\n\nDoes that fit your budget at "
+            f"{lead['company']}?\n\nTo unsubscribe, just reply with stop.",
+        },
+        {
+            "day": 4,
+            "subject": f"Lunch in {lead['city']}: one question",
+            "body": "Hello,\n\nwhat matters more for lunch in your team: fixed costs or free "
+            "choice?\nA short answer is enough, and I will work out exactly that case for you."
+            "\n\nTo unsubscribe, just reply with stop.",
+        },
+    ]

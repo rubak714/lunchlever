@@ -15,7 +15,8 @@ STOP = set(
     us we week with you your
     alle als am an angebot auch auf bei bieten bitte büro das der die ein eine einen für haben im
     ist mit mittagessen nur oder personen pro sie suchen tag tage und uns unser unsere von wir woche
-    zu""".split()
+    zu
+    one two three four five zwei drei vier fünf""".split()  # numbers are facts, not products
 )
 
 

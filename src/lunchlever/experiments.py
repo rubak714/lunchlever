@@ -36,10 +36,11 @@ def read(folder: Path) -> list[Experiment]:
     return [Experiment(**tomllib.loads(f.read_text(encoding="utf-8"))) for f in files]
 
 
-def judge(db: Connection, plan: Experiment, alpha: float = 0.05) -> dict:
-    """Scale or kill, but only when the planned budget is spent."""
+def judge(db: Connection, plan: Experiment, today: date = date.max, alpha: float = 0.05) -> dict:
+    """Scale or kill, but only when the planned budget is spent. `today` is the last known day."""
     arms = {"control": plan.control, "variant": plan.variant}
-    days = query(db, "experiment_days", start=plan.start.isoformat(), **arms)
+    window = {"start": plan.start.isoformat(), "today": today.isoformat()}
+    days = query(db, "experiment_days", **window, **arms)
     spent, last_day = 0, None
     for row in days:
         spent += row["spend"]

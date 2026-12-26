@@ -82,3 +82,8 @@ def test_plans_with_mistakes_are_refused():
         Experiment("X", "n", "h", "s", "likes", "a", "b", date(2026, 10, 1), 1)
     with pytest.raises(ValueError, match="same ad"):
         Experiment("X", "n", "h", "s", "leads", "a", "a", date(2026, 10, 1), 1)
+
+
+def test_an_old_report_does_not_know_the_future():
+    db = world([(2, 12), (3, 11)])
+    assert judge(db, PLAN, today=date(2026, 10, 1))["verdict"] == "running"

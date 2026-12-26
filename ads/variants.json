@@ -1,0 +1,218 @@
+[
+  {
+    "id": "li-de-01",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "office",
+    "angle": "number",
+    "headline": "7,80 € pro Mittagessen: Was kostet das Ihr Team im Monat?",
+    "text": "Teamgröße eingeben, Zuschuss einstellen, Monatskosten ablesen. Mit den amtlichen Werten für 2027, ohne Anmeldung."
+  },
+  {
+    "id": "li-de-02",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "office",
+    "angle": "question",
+    "headline": "Wer plant bei Ihnen das Mittagessen, und mit welcher Zahl?",
+    "text": "Zu viele Listen, zu viele Sonderwünsche. Der Rechner macht daraus eine Zahl pro Monat, die Sie weitergeben können."
+  },
+  {
+    "id": "li-de-03",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "office",
+    "angle": "lever",
+    "headline": "Weniger Aufwand mit dem Essenszuschuss",
+    "text": "Bei bis zu 15 Zuschüssen im Monat entfällt für viele Teams die Liste der Abwesenheitstage. Prüfen Sie, ob das für Sie gilt."
+  },
+  {
+    "id": "li-de-04",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "hr",
+    "angle": "number",
+    "headline": "Ab 2027 sind 7,80 € Essenszuschuss pro Tag möglich",
+    "text": "Der amtliche Wert für ein Mittagessen steigt auf 4,70 €. Sehen Sie, was das für Ihr Benefit-Budget bedeutet."
+  },
+  {
+    "id": "li-de-05",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "hr",
+    "angle": "question",
+    "headline": "Welchen Benefit nutzt Ihr Team wirklich jeden Tag?",
+    "text": "Mittagessen gibt es an jedem Arbeitstag. Rechnen Sie aus, was ein Zuschuss für Ihr Team kostet."
+  },
+  {
+    "id": "li-de-06",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "hr",
+    "angle": "lever",
+    "headline": "Ein Regler entscheidet über die Pauschalsteuer",
+    "text": "Zahlen Mitarbeitende 4,70 € selbst, fällt auf den Zuschuss keine Pauschalsteuer an. Probieren Sie es im Rechner aus."
+  },
+  {
+    "id": "li-de-07",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "finance",
+    "angle": "number",
+    "headline": "25 % Pauschalsteuer aufs Mittagessen? Nicht immer.",
+    "text": "Es kommt auf den Eigenanteil an. Der Rechner zeigt Zuschuss, Steuer und Gesamtkosten, mit Quellen zu jeder Zahl."
+  },
+  {
+    "id": "li-de-08",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "finance",
+    "angle": "question",
+    "headline": "Steht das Mittagessen schon im Budget für 2027?",
+    "text": "Teamgröße, Preis, Zuschuss: Drei Angaben genügen für die Monatskosten. Mit amtlichen Werten und Quellen."
+  },
+  {
+    "id": "li-de-09",
+    "platform": "LinkedIn",
+    "lang": "de",
+    "persona": "finance",
+    "angle": "lever",
+    "headline": "Gleicher Zuschuss, andere Steuer",
+    "text": "Der Eigenanteil bestimmt, wie viel Pauschalsteuer anfällt. Finden Sie den Punkt, an dem sie auf null sinkt."
+  },
+  {
+    "id": "li-en-01",
+    "platform": "LinkedIn",
+    "lang": "en",
+    "persona": "office",
+    "angle": "number",
+    "headline": "€7.80 per lunch: what does that cost your team a month?",
+    "text": "Enter your team size, move the slider, read the monthly cost. Official German values for 2027, no sign-up."
+  },
+  {
+    "id": "li-en-02",
+    "platform": "LinkedIn",
+    "lang": "en",
+    "persona": "office",
+    "angle": "question",
+    "headline": "Who plans lunch in your office, and with which number?",
+    "text": "Too many lists, too many special wishes. The calculator turns them into one monthly figure you can pass on."
+  },
+  {
+    "id": "li-en-03",
+    "platform": "LinkedIn",
+    "lang": "en",
+    "persona": "hr",
+    "angle": "number",
+    "headline": "From 2027, Germany allows a lunch subsidy of up to €7.80 a day",
+    "text": "The official value of a lunch rises to €4.70. See what that means for your benefits budget."
+  },
+  {
+    "id": "li-en-04",
+    "platform": "LinkedIn",
+    "lang": "en",
+    "persona": "hr",
+    "angle": "lever",
+    "headline": "One slider decides the flat tax on lunch",
+    "text": "If employees pay €4.70 themselves, the subsidy needs no flat tax. Try it in the calculator."
+  },
+  {
+    "id": "li-en-05",
+    "platform": "LinkedIn",
+    "lang": "en",
+    "persona": "finance",
+    "angle": "number",
+    "headline": "25% flat tax on team lunches in Germany? Not always.",
+    "text": "It depends on the employee's own share. See subsidy, tax and total cost, with a source for every figure."
+  },
+  {
+    "id": "li-en-06",
+    "platform": "LinkedIn",
+    "lang": "en",
+    "persona": "finance",
+    "angle": "question",
+    "headline": "Is lunch already in your 2027 budget?",
+    "text": "Team size, price, subsidy: three inputs give you the monthly cost. Official German values, with sources."
+  },
+  {
+    "id": "meta-de-01",
+    "platform": "Meta",
+    "lang": "de",
+    "persona": "office",
+    "angle": "number",
+    "headline": "7,80 € fürs Mittagessen",
+    "text": "So viel darf der Zuschuss pro Arbeitstag 2027 betragen. Was kostet das für Ihr Team? In einer Minute ausgerechnet."
+  },
+  {
+    "id": "meta-de-02",
+    "platform": "Meta",
+    "lang": "de",
+    "persona": "office",
+    "angle": "question",
+    "headline": "Was gibt es heute zu Mittag?",
+    "text": "Wenn diese Frage jeden Tag bei Ihnen landet: Rechnen Sie aus, was ein fester Zuschuss fürs ganze Team kostet."
+  },
+  {
+    "id": "meta-de-03",
+    "platform": "Meta",
+    "lang": "de",
+    "persona": "hr",
+    "angle": "number",
+    "headline": "4,70 € machen den Unterschied",
+    "text": "So viel zahlen Mitarbeitende selbst, damit auf den Zuschuss keine Pauschalsteuer anfällt. Jetzt durchspielen."
+  },
+  {
+    "id": "meta-de-04",
+    "platform": "Meta",
+    "lang": "de",
+    "persona": "hr",
+    "angle": "question",
+    "headline": "Obstkorb oder Mittagessen?",
+    "text": "Was bringt Ihrem Team mehr? Sehen Sie zuerst, was ein täglicher Zuschuss im Monat kostet."
+  },
+  {
+    "id": "meta-de-05",
+    "platform": "Meta",
+    "lang": "de",
+    "persona": "finance",
+    "angle": "lever",
+    "headline": "Mittagessen im Budget 2027",
+    "text": "Zuschuss, Eigenanteil, Pauschalsteuer: Der Rechner zeigt die Monatskosten und nennt die amtlichen Quellen."
+  },
+  {
+    "id": "meta-en-01",
+    "platform": "Meta",
+    "lang": "en",
+    "persona": "office",
+    "angle": "number",
+    "headline": "€7.80 for lunch",
+    "text": "That is the most a German employer can add per working day in 2027. What would it cost for your team? One minute."
+  },
+  {
+    "id": "meta-en-02",
+    "platform": "Meta",
+    "lang": "en",
+    "persona": "office",
+    "angle": "question",
+    "headline": "What's for lunch today?",
+    "text": "If that question lands on your desk every day: see what a fixed subsidy for the whole team would cost."
+  },
+  {
+    "id": "meta-en-03",
+    "platform": "Meta",
+    "lang": "en",
+    "persona": "hr",
+    "angle": "question",
+    "headline": "Fruit basket or real lunch?",
+    "text": "What helps your team more? First see what a daily subsidy costs per month in Germany."
+  },
+  {
+    "id": "meta-en-04",
+    "platform": "Meta",
+    "lang": "en",
+    "persona": "finance",
+    "angle": "lever",
+    "headline": "Lunch in your 2027 budget",
+    "text": "Subsidy, own share, flat tax: see the monthly cost and the official German source for every figure."
+  }
+]

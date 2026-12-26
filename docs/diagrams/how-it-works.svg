@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">How LunchLever works</title><desc id="d">An enquiry is read, checked, qualified, matched with a catalogue and drafted. A person decides and nothing is sent. Below, the calculator, ad drafts, experiments and weekly report form a loop. n8n starts the enquiry intake and the Monday report.</desc>
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect width="1200" height="740" rx="20" fill="#F8FAFC" stroke="#CBD5E1"/>
+<rect x="30" y="30" width="1140" height="330" rx="16" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="2"/>
+<text x="50" y="60" font-size="16" fill="#1D4ED8" font-weight="700" text-anchor="start">ENQUIRY TO REPLY</text>
+<rect x="50" y="75" width="165" height="95" rx="12" fill="#1F2937" stroke="#1F2937" stroke-width="0"/>
+<text x="132.5" y="119.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">✉ Enquiry</text>
+<text x="132.5" y="140.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">free text, DE or EN</text>
+<rect x="260" y="75" width="190" height="95" rx="12" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="0"/>
+<text x="355.0" y="110.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">🔎 Read</text>
+<text x="355.0" y="131.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">rules, or Claude</text>
+<text x="355.0" y="149.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">with quotes</text>
+<rect x="495" y="75" width="190" height="95" rx="12" fill="#0F766E" stroke="#0F766E" stroke-width="0"/>
+<text x="590.0" y="110.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">✅ Check</text>
+<text x="590.0" y="131.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">no quote in the text,</text>
+<text x="590.0" y="149.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">no fact</text>
+<rect x="730" y="75" width="200" height="95" rx="12" fill="#fff" stroke="#C2410C" stroke-width="3" stroke-dasharray="9 6"/>
+<text x="830.0" y="119.5" font-size="17" fill="#C2410C" font-weight="700" text-anchor="middle">✍ qualify_lead()</text>
+<text x="830.0" y="140.5" font-size="13.5" fill="#475569" font-weight="400" text-anchor="middle">open: Rubaiya&#x27;s part</text>
+<rect x="975" y="75" width="175" height="95" rx="12" fill="#6D28D9" stroke="#6D28D9" stroke-width="0"/>
+<text x="1062.5" y="110.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">📚 Catalogue</text>
+<text x="1062.5" y="131.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">BM25 search,</text>
+<text x="1062.5" y="149.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">source IDs</text>
+<path d="M215 122H252" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<path d="M450 122H487" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<path d="M685 122H722" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<path d="M930 122H967" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<rect x="975" y="235" width="175" height="95" rx="12" fill="#BE185D" stroke="#BE185D" stroke-width="0"/>
+<text x="1062.5" y="270.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">📝 Draft</text>
+<text x="1062.5" y="291.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">template that</text>
+<text x="1062.5" y="309.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">names its sources</text>
+<path d="M1062 170V227" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<rect x="640" y="235" width="255" height="95" rx="12" fill="#B45309" stroke="#B45309" stroke-width="0"/>
+<text x="767.5" y="279.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">🙋 A person decides</text>
+<text x="767.5" y="300.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">approve or reject, with a reason</text>
+<path d="M975 282H903" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<rect x="330" y="235" width="230" height="95" rx="12" fill="#334155" stroke="#334155" stroke-width="0"/>
+<text x="445.0" y="279.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">🗂 SQLite and log</text>
+<text x="445.0" y="300.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">what was decided, and why</text>
+<path d="M640 282H568" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<text x="180" y="278" font-size="16" fill="#C8323C" font-weight="700" text-anchor="middle">End of the line.</text>
+<text x="180" y="300" font-size="16" fill="#C8323C" font-weight="700" text-anchor="middle">Nothing is sent.</text>
+<path d="M330 282H262" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<rect x="30" y="385" width="1140" height="215" rx="16" fill="#ECFDF5" stroke="#047857" stroke-width="2"/>
+<text x="50" y="415" font-size="16" fill="#047857" font-weight="700" text-anchor="start">GROWTH LOOP</text>
+<rect x="50" y="435" width="240" height="95" rx="12" fill="#0E7490" stroke="#0E7490" stroke-width="0"/>
+<text x="170.0" y="479.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">🧮 Calculator DE / EN</text>
+<text x="170.0" y="500.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">official 2027 tax values</text>
+<rect x="330" y="435" width="240" height="95" rx="12" fill="#257DE0" stroke="#257DE0" stroke-width="0"/>
+<text x="450.0" y="479.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">📣 Ad drafts</text>
+<text x="450.0" y="500.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">numbers checked in code</text>
+<rect x="610" y="435" width="250" height="95" rx="12" fill="#7C3AED" stroke="#7C3AED" stroke-width="0"/>
+<text x="735.0" y="479.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">🧪 Experiments</text>
+<text x="735.0" y="500.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">judged when the budget is spent</text>
+<rect x="900" y="435" width="250" height="95" rx="12" fill="#047857" stroke="#047857" stroke-width="0"/>
+<text x="1025.0" y="479.5" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">📈 Weekly report</text>
+<text x="1025.0" y="500.5" font-size="13.5" fill="#fff" font-weight="400" text-anchor="middle">SQL over ad costs and leads</text>
+<path d="M330 482H298" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<path d="M570 482H602" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<path d="M860 482H892" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<path d="M1025 530V565H450V538" fill="none" stroke="#334155" stroke-width="2.4" marker-end="url(#m)"/>
+<text x="738" y="583" font-size="13" fill="#334155" font-weight="600" text-anchor="middle">what to try next</text>
+<rect x="30" y="625" width="1140" height="85" rx="16" fill="#FFF1F4" stroke="#EA4B71" stroke-width="2"/>
+<text x="50" y="655" font-size="16" fill="#EA4B71" font-weight="700" text-anchor="start">n8n</text>
+<text x="110" y="675" font-size="15" fill="#334155" font-weight="600" text-anchor="start">Enquiry intake: asks the desk and sorts into four branches, one of them for errors</text>
+<text x="110" y="697" font-size="15" fill="#334155" font-weight="600" text-anchor="start">Monday report: fetches the numbers and puts warnings first</text>
+</svg>

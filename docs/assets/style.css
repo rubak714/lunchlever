@@ -58,7 +58,7 @@ blockquote { margin: 0; padding: .9rem 1.1rem; background: var(--card); border-r
 .draft { white-space: pre-wrap; overflow-wrap: anywhere; font: 400 1rem/1.55 var(--text); background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 1.1rem 1.2rem; margin: 0 0 1rem; }
 .wide { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .97rem; }
-th, td { text-align: left; padding: .5rem .7rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+th, td { text-align: left; padding: .5rem .7rem .5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
 th { font-weight: 600; overflow-wrap: normal; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .none { color: var(--soft); }

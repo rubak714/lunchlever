@@ -73,7 +73,7 @@ def score(lead: dict) -> tuple[str, list[str]]:
     if lead["role"] != "other":
         points.append((1, f"works in {lead['role']}"))
     total = sum(p for p, _ in points)
-    tier = "A" if total >= 5 else "B" if total >= 3 else "C"
+    tier = "A" if total >= 6 else "B" if total >= 4 else "C"
     return tier, [reason for _, reason in points]
 
 

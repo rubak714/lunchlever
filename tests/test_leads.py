@@ -1,6 +1,6 @@
 import pytest
 
-from lunchlever.leads import check
+from lunchlever.leads import check, score
 
 GOOD = {
     "email": " Kim@Firma.example ",
@@ -53,3 +53,14 @@ def test_all_problems_come_at_once():
 
 def test_only_a_real_yes_is_consent():
     assert check(GOOD | {"consent": "true"})["consent"] is False
+
+
+def test_scores_and_reasons():
+    assert score(check(GOOD))[0] == "A"
+    tier, reasons = score(check(GOOD | {"people": 25, "start": "later"}))
+    assert (tier, reasons) == (
+        "B",
+        ["20 to 49 people", "launch city Berlin", "works in office"],
+    )
+    small = GOOD | {"people": 5, "start": "later", "city": "Bremen", "role": "other"}
+    assert score(check(small)) == ("C", [])

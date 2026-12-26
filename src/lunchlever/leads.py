@@ -53,3 +53,25 @@ def check(data: dict) -> dict:
     if problems:
         raise ValueError("; ".join(problems))
     return lead
+
+
+def score(lead: dict) -> tuple[str, list[str]]:
+    """A for a call today, B for a follow-up, C for the newsletter pile, with the reasons."""
+    points = []
+    if lead["people"] >= 50:
+        points.append((3, "50 people or more"))
+    elif lead["people"] >= 20:
+        points.append((2, "20 to 49 people"))
+    elif lead["people"] >= 10:
+        points.append((1, "10 to 19 people"))
+    if lead["start"] == "now":
+        points.append((2, "wants to start now"))
+    elif lead["start"] == "quarter":
+        points.append((1, "wants to start this quarter"))
+    if lead["city"] in CITIES:
+        points.append((1, f"launch city {lead['city']}"))
+    if lead["role"] != "other":
+        points.append((1, f"works in {lead['role']}"))
+    total = sum(p for p, _ in points)
+    tier = "A" if total >= 5 else "B" if total >= 3 else "C"
+    return tier, [reason for _, reason in points]

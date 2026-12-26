@@ -23,7 +23,8 @@ NUMBER_WORDS = {
 }
 FIELDS = ("company_size", "location", "request", "days_per_week", "diets")
 PEOPLE = (
-    r"(?:people|persons|employees|colleagues|staff|heads|Personen|Leute|Mitarbeit\w+|Kolleg\w+)"
+    r"(?:people|persons|employees|colleagues|staff|heads|guests|"
+    r"Personen|Leute|Mitarbeit\w+|Kolleg\w+|Gästen?|Beschäftigten?)"
 )
 
 
@@ -35,14 +36,14 @@ def read_with_rules(message: str) -> dict:
     """The baseline: patterns only. It is fast and free, and blind to everything unexpected."""
     found = {}
     size = re.search(
-        rf"(\d{{1,5}})\s+(?:\w+\s+)?{PEOPLE}\b"
+        rf"(?<![-–\d])(?<!- )(?<!– )(?<!to )(?<!bis )(\d{{1,5}})\s+(?:\w+\s+)?{PEOPLE}\b"
         r"|\b(?:team of|Team von|we are|wir sind)\s+(\d{1,5})\b",
         message,
         re.IGNORECASE,
     )
     if size:
         found["company_size"] = fact(int(size[1] or size[2]), size[0])
-    city = re.search(rf"\b(?:in|near|bei|aus)\s+({'|'.join(CITIES)})\b", message)
+    city = re.search(rf"\b(?:in|near|bei|aus|nach|ist)\s+({'|'.join(CITIES)})\b", message)
     if city:
         found["location"] = fact(city[1], city[0])
     for number, names in NUMBER_WORDS.items():

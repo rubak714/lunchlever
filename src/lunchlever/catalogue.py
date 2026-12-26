@@ -10,11 +10,12 @@ from pathlib import Path
 DATA = Path(__file__).parent / "data"
 # Words that appear in nearly every enquiry and say nothing about a product.
 STOP = set(
-    "a an and are at can do for from in is it need needs of on or our please quote team that the "
-    "to we with you your people office lunch days day week offer "
-    "als am an auf bei bieten bitte das der die ein eine einen für haben im ist mit oder pro sie "
-    "tag suchen und uns unser unsere von wir zu büro mittagessen tage woche angebot "
-    "personen".split()
+    """a about all an and any are at by can day days do every for from i in is it lunch me my need
+    needs not now of offer office on or our people please quote so some team that the there this to
+    us we week with you your
+    alle als am an angebot auch auf bei bieten bitte büro das der die ein eine einen für haben im
+    ist mit mittagessen nur oder personen pro sie suchen tag tage und uns unser unsere von wir woche
+    zu""".split()
 )
 
 

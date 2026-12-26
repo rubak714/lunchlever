@@ -76,6 +76,14 @@ def draft(facts: dict, matches: list[dict], missing: list[str], lang: str) -> st
     return "\n".join([*lines, "", text["end"]])
 
 
+def hints(facts: dict) -> str:
+    """Say checked facts in the words of the catalogue, whatever words the sender used."""
+    words = list(facts["diets"]["value"]) if facts["diets"] else []
+    if facts["days_per_week"]:
+        words.append("hybrid" if 2 <= facts["days_per_week"]["value"] <= 4 else "daily")
+    return " ".join(words)
+
+
 def rules(message: str) -> tuple[dict, str]:
     return read_with_rules(message), "rules"
 
@@ -84,7 +92,7 @@ def process(message: str, read=rules, qualify=qualify_lead) -> dict:
     raw, reader = read(message)
     facts, dropped = check(raw, message)
     size = facts["company_size"]["value"] if facts["company_size"] else None
-    matches = search(message)
+    matches = search(f"{message} {hints(facts)}")
     for match in matches:
         product = products()[match["id"]]
         fits = size is None or product["min_people"] <= size <= product["max_people"]

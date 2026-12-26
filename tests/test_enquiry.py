@@ -60,3 +60,10 @@ def test_a_sentence_is_not_a_place():
     kept, dropped = check({"location": fact(text, text)}, text)
     assert kept["location"] is None
     assert "does not look like a place" in dropped[0]
+
+
+@pytest.mark.parametrize("size", ["40-50", "40 - 50", "40 to 50", "40 bis 50"])
+def test_a_range_is_not_a_team_size(size):
+    message = f"Lunch for {size} people"
+    kept, _ = check(read_with_rules(message), message)
+    assert kept["company_size"] is None

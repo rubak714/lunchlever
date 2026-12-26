@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rechner für den Essenszuschuss · LunchLever</title>
+<meta name="description" content="Was ein täglicher Essenszuschuss den Arbeitgeber kostet.">
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">LunchLever</a>
+  <nav>
+    <a href="../de/index.html" aria-current="page">Rechner</a>
+    <a href="../en/index.html">Calculator</a>
+    <a href="../report.html">Weekly report</a>
+    <a href="../experiments.html">Experiments</a>
+    <a href="../ads.html">Ad drafts</a>
+  </nav>
+</header>
+<main>
+<h1>Was kostet ein Essenszuschuss Ihre Firma?</h1>
+<p class="lead">Ziehen Sie am Hebel. Der Bon zeigt die Kosten pro Monat für den Arbeitgeber, mit Pauschalsteuer und amtlichen Quellen.</p>
+<noscript><p class="note">Der Rechner braucht JavaScript. Er läuft nur in Ihrem Browser.</p></noscript>
+<form id="form" class="calc">
+  <div>
+    <div class="fields">
+      <div><label for="people">Personen</label><input id="people" type="number" min="1" max="20000" value="40" inputmode="numeric"></div>
+      <div><label for="lunches">Mittagessen pro Person und Monat</label><input id="lunches" type="number" min="1" max="23" value="15" inputmode="numeric"></div>
+      <div><label for="price">Preis pro Essen in €</label><input id="price" type="number" min="1" max="50" step="0.1" value="11" inputmode="decimal"></div>
+    </div>
+    <div class="lever">
+      <label for="subsidy">Ihr Zuschuss pro Essen</label>
+      <output id="shown" for="subsidy"></output>
+      <div class="track" id="track"><input id="subsidy" type="range" min="0" max="1100" step="10" value="780"></div>
+      <ul class="zones">
+        <li><i style="background:var(--aqua)"></i>Keine Pauschalsteuer</li>
+        <li><i style="background:var(--orange)"></i>Pauschalsteuer auf einen Teil</li>
+        <li><i style="background:var(--red)"></i>Zählt als Gehalt</li>
+      </ul>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+    <fieldset style="border:0;padding:0;margin:1rem 0 0">
+      <legend style="font-weight:600">Jahr</legend>
+<label style="display:inline-block;margin-right:1.2rem;font-weight:400"><input type="radio" name="year" value="2026" style="width:auto"> 2026</label><label style="display:inline-block;margin-right:1.2rem;font-weight:400"><input type="radio" name="year" value="2027" checked style="width:auto"> 2027</label>    </fieldset>
+  </div>
+  <section class="receipt">
+    <h2>Kosten pro Monat</h2>
+    <dl id="rows"></dl>
+  </section>
+</form>
+<h2>Gut zu wissen</h2>
+<p id="records"></p>
+<p>Das ist eine vereinfachte Rechnung und keine Steuerberatung. Kirchensteuer ist nicht enthalten. Angenommen ist, dass der Arbeitgeber die Pauschalsteuer zahlt.</p>
+<h2>Quellen</h2>
+<p class="small">Geprüft am 2026-12-26</p>
+<ul><li><a href="https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Lohnsteuer/2026-12-11-lohnsteuerliche-behandlung-mahlzeiten-2027.html">BMF letter of 11 December 2026, IV C 5 - S 2334/00088/008/011</a><br><span class="small" lang="en">A lunch counts as 4.70 euros from 2027</span></li><li><a href="https://www.recht.bund.de/bgbl/1/2026/324/VO.html">Bundesgesetzblatt 2026 I Nr. 324</a><br><span class="small" lang="en">141 euros a month for lunch from 2027, divided by 30</span></li><li><a href="https://www.recht.bund.de/bgbl/1/2025/377/regelungstext.pdf?__blob=publicationFile&amp;v=2">Bundesgesetzblatt 2025 I Nr. 377</a><br><span class="small" lang="en">137 euros a month for lunch in 2026, divided by 30</span></li><li><a href="https://www.steuerschroeder.de/steuergesetze/lstr/8.1.7">R 8.1 (7) No. 4 LStR, text of the official 2026 handbook (reprint)</a><br><span class="small" lang="en">The subsidy may exceed the meal value by at most 3.10 euros and never the price; absence records are not needed for up to 15 subsidies a month</span></li><li><a href="https://www.gesetze-im-internet.de/estg/__40.html">Section 40 (2) EStG</a><br><span class="small" lang="en">25 percent flat tax on daily meals</span></li><li><a href="https://www.gesetze-im-internet.de/solzg_1995/__4.html">Section 4 SolzG 1995</a><br><span class="small" lang="en">Solidarity surcharge of 5.5 percent on the tax</span></li><li><a href="https://www.gesetze-im-internet.de/svev/__1.html">Section 1 (1) No. 3 SvEV</a><br><span class="small" lang="en">No social security contributions on flat-taxed meals</span></li></ul>
+</main>
+<footer>Ein Portfolio-Projekt von Rubaiya Kabir Pranti, ohne Verbindung zu einem Anbieter von Mittagessen. Ihre Zahlen bleiben in diesem Browser. <a href="https://github.com/rubak714/lunchlever">GitHub</a></footer>
+<script type="application/json" id="data">{"facts": {"checked_on": "2026-12-26", "default_year": "2027", "flat_tax_percent": 25, "meal_value_cents": {"2026": 457, "2027": 470}, "no_absence_records_up_to": 15, "soli_per_mille_of_tax": 55, "sources": [{"fact": "A lunch counts as 4.70 euros from 2027", "name": "BMF letter of 11 December 2026, IV C 5 - S 2334/00088/008/011", "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Lohnsteuer/2026-12-11-lohnsteuerliche-behandlung-mahlzeiten-2027.html"}, {"fact": "141 euros a month for lunch from 2027, divided by 30", "name": "Bundesgesetzblatt 2026 I Nr. 324", "url": "https://www.recht.bund.de/bgbl/1/2026/324/VO.html"}, {"fact": "137 euros a month for lunch in 2026, divided by 30", "name": "Bundesgesetzblatt 2025 I Nr. 377", "url": "https://www.recht.bund.de/bgbl/1/2025/377/regelungstext.pdf?__blob=publicationFile\u0026v=2"}, {"fact": "The subsidy may exceed the meal value by at most 3.10 euros and never the price; absence records are not needed for up to 15 subsidies a month", "name": "R 8.1 (7) No. 4 LStR, text of the official 2026 handbook (reprint)", "url": "https://www.steuerschroeder.de/steuergesetze/lstr/8.1.7"}, {"fact": "25 percent flat tax on daily meals", "name": "Section 40 (2) EStG", "url": "https://www.gesetze-im-internet.de/estg/__40.html"}, {"fact": "Solidarity surcharge of 5.5 percent on the tax", "name": "Section 4 SolzG 1995", "url": "https://www.gesetze-im-internet.de/solzg_1995/__4.html"}, {"fact": "No social security contributions on flat-taxed meals", "name": "Section 1 (1) No. 3 SvEV", "url": "https://www.gesetze-im-internet.de/svev/__1.html"}], "top_up_cents": 310}, "lang": "de", "words": {"employee": "Eigenanteil pro Essen", "flat_tax": "Ein Teil wird pauschal versteuert. Bis {free} fiele keine Pauschalsteuer an.", "meals": "Mittagessen", "no_records": "Bei bis zu 15 Zuschüssen im Monat müssen Sie keine Abwesenheitstage festhalten, solange Ihre Beschäftigten im Schnitt höchstens 3 Tage im Monat auf Dienstreise sind.", "no_tax": "Keine Pauschalsteuer: Ihre Mitarbeitenden zahlen selbst genug dazu.", "over_limit": "Über {limit} zählt der ganze Zuschuss als Gehalt.", "payroll": "Lohnbüro fragen", "records": "Bei mehr als 15 Zuschüssen im Monat müssen Sie Abwesenheitstage festhalten.", "salary": "als Gehalt", "soli": "Solidaritätszuschlag", "subsidy": "Zuschuss", "tax": "Pauschalsteuer", "total": "Summe"}}</script>
+<script src="../assets/calc.js"></script>
+<script src="../assets/page.js"></script>
+</body>
+</html>

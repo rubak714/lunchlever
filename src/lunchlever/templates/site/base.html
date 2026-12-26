@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · LunchLever</title>
+<meta name="description" content="{{ description }}">
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="{{ root }}assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ root }}index.html">LunchLever</a>
+  <nav>
+  {% for name, label in [("de/index.html", "Rechner"), ("en/index.html", "Calculator"), ("report.html", "Weekly report"), ("experiments.html", "Experiments"), ("ads.html", "Ad drafts")] %}
+    <a href="{{ root }}{{ name }}"{% if name == page %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+  </nav>
+</header>
+{% block banner %}<p class="sample">Sample data. The supplier BrightLunch, its campaigns, leads and customers are invented.</p>{% endblock %}
+<main>
+{% block main %}{% endblock %}
+</main>
+<footer>{% block footer %}A portfolio project by Rubaiya Kabir Pranti, not connected to any lunch company. No cookies, no trackers, no form that stores anything. <a href="https://github.com/rubak714/lunchlever">Code and method on GitHub</a>{% endblock %}</footer>
+{% block script %}{% endblock %}
+</body>
+</html>

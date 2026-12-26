@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A growth workbench for an invented lunch supplier · LunchLever</title>
+<meta name="description" content="Enquiries with sources, a subsidy calculator, a weekly report and planned experiments.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">LunchLever</a>
+  <nav>
+    <a href="de/index.html">Rechner</a>
+    <a href="en/index.html">Calculator</a>
+    <a href="report.html">Weekly report</a>
+    <a href="experiments.html">Experiments</a>
+    <a href="ads.html">Ad drafts</a>
+  </nav>
+</header>
+<p class="sample">Sample data. The supplier BrightLunch, its campaigns, leads and customers are invented.</p><main>
+<h1>From an enquiry to a reply a person approves</h1>
+<p class="lead">LunchLever is a growth workbench for an invented lunch supplier. It answers enquiries with sources, offers a cost calculator, and decides experiments by their budget.</p>
+<h2>One enquiry, as the app handles it</h2>
+<p class="small">A recording of the real output for one sample enquiry, read by rules. The desk itself runs on your computer.</p>
+<div class="two">
+  <section>
+    <h3>1. They write</h3>
+    <blockquote>Our team of 80 in Bonn needs lunch three days a week; can you quote vegetarian options?</blockquote>
+    <h3 style="margin-top:1.4rem">2. Facts, each with their own words</h3>
+    <table><tr><th>People</th><td>80</td><td>“team of 80”</td></tr><tr><th>Place</th><td>Bonn</td><td>“in Bonn”</td></tr><tr><th>Days a week</th><td>3</td><td>“three days”</td></tr><tr><th>Diets</th><td>vegetarian</td><td>“vegetarian”</td></tr></table>
+    <h3 style="margin-top:1.4rem">3. Catalogue matches</h3>
+    <table><tr><td class="id">P-02</td><th>Three-Day Lunch</th><td class="small">hybrid, vegetarian</td></tr><tr><td class="id">P-04</td><th>Plant Menu</th><td class="small">vegetarian</td></tr><tr><td class="id">P-01</td><th>Daily Lunch</th><td class="small">vegetarian</td></tr></table>
+  </section>
+  <section>
+    <h3>4. A draft with sources</h3>
+    <pre class="draft">Hello,
+
+thank you for your enquiry.
+I understood: 80 people, in Bonn, 3 days a week.
+These products could fit:
+- Three-Day Lunch [P-02, 2026-12]
+- Plant Menu [P-04, 2026-12]
+- Daily Lunch [P-01, 2026-12]
+
+Prices come from a colleague, after a check of your details.</pre>
+    <h3>5. A person decides</h3>
+    <p>Approve or reject, with a reason for the log. There is no code that sends a message.</p>
+<p class="note">Not finished: the function that says whether facts are missing, <code>qualify_lead()</code>, is still open.</p>  </section>
+</div>
+<h2>The other parts</h2>
+<div class="grid tiles">
+  <a class="card tile" href="en/index.html"><h3>Lunch subsidy calculator</h3><p>What a daily subsidy costs in Germany, with the 2027 values and their sources.</p></a>
+  <a class="card tile" href="report.html"><h3>Weekly report</h3><p>Spend, leads and cities, with a warning when the data has a hole.</p></a>
+  <a class="card tile" href="experiments.html"><h3>Experiments</h3><p>Planned before they start and judged once.</p></a>
+  <a class="card tile" href="ads.html"><h3>Ad drafts</h3><p>German and English, checked against the facts.</p></a>
+</div>
+</main>
+<footer>A portfolio project by Rubaiya Kabir Pranti, not connected to any lunch company. No cookies, no trackers, no form that stores anything. <a href="https://github.com/rubak714/lunchlever">Code and method on GitHub</a></footer>
+</body>
+</html>

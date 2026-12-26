@@ -1,0 +1,1 @@
+{% macro key(names) %}<div class="key">{% for n in names %}<span><i style="background:{{ ["var(--blue)", "var(--orange)"][loop.index0] }}"></i>{{ n }}</span>{% endfor %}</div>{% endmacro %}

@@ -1,0 +1,34 @@
+{% extends "site/base.html" %}
+{% from "site/charts.html" import key %}
+{% block main %}
+<h1>Week of {{ week.monday }}</h1>
+<p class="lead">What the money bought, what is off, and what to decide. The same report is available as text, for a chat message on Monday.</p>
+<h2>Look at this first</h2>
+<ul>{% for a in alerts %}<li>{{ a }}</li>{% endfor %}</ul>
+<div class="charts">
+  <figure>
+    <figcaption>Cost per qualified lead</figcaption>
+    <p class="small">Euros, by week. A qualified lead has score A or B.</p>
+    {{ key(["LinkedIn", "Meta"]) }}
+    {{ trend.svg }}
+    <details><summary>Show as a table</summary><div class="wide"><table><tr><th>Week</th><th class="n">LinkedIn</th><th class="n">Meta</th></tr>{% for r in trend.rows %}<tr><td>{{ r[0] }}</td><td class="n">{{ r[1] }}</td><td class="n">{{ r[2] }}</td></tr>{% endfor %}</table></div></details>
+  </figure>
+  <figure>
+    <figcaption>Budget this month</figcaption>
+    <p class="small">Spent until {{ week.sunday }}. The dark line is where the plan should be by then.</p>
+    {{ pace.svg }}
+    <details><summary>Show as a table</summary><div class="wide"><table><tr><th>Channel</th><th class="n">Spent</th><th class="n">Should be</th><th class="n">Month</th></tr>{% for r in pace.rows %}<tr><td>{{ r[0] }}</td><td class="n">{{ r[1] }}</td><td class="n">{{ r[2] }}</td><td class="n">{{ r[3] }}</td></tr>{% endfor %}</table></div></details>
+  </figure>
+</div>
+<h2>Channels this week</h2>
+<div class="wide"><table>
+<tr><th>Channel</th><th class="n">Spend</th><th class="n">Leads</th><th class="n">Qualified</th><th class="n">Meetings</th><th class="n">Per qualified lead</th></tr>
+{% for c in week.channels %}<tr><td>{{ c.channel }}</td><td class="n">{{ price(c.spend, 1) }}</td><td class="n">{{ c.leads }}</td><td class="n">{{ c.qualified }}</td><td class="n">{{ c.meetings }}</td><td class="n">{{ price(c.spend, c.qualified) }}</td></tr>{% endfor %}
+</table></div>
+<h2>Cities, last 4 weeks</h2>
+<div class="wide"><table>
+<tr><th>City</th><th class="n">Spend</th><th class="n">Qualified</th><th class="n">Meetings</th><th class="n">Per meeting</th></tr>
+{% for c in week.cities %}<tr><td>{{ c.city }}</td><td class="n">{{ price(c.spend, 1) }}</td><td class="n">{{ c.qualified }}</td><td class="n">{{ c.meetings }}</td><td class="n">{{ price(c.spend, c.meetings) }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}
+{% block script %}<script src="assets/tip.js"></script>{% endblock %}

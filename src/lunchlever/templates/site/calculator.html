@@ -1,0 +1,51 @@
+{% extends "site/base.html" %}
+{% block head %}
+<link rel="alternate" hreflang="de" href="../de/index.html">
+<link rel="alternate" hreflang="en" href="../en/index.html">
+{% endblock %}
+{% block banner %}{% endblock %}
+{% block main %}
+<h1>{{ t.h1 }}</h1>
+<p class="lead">{{ t.lead }}</p>
+<noscript><p class="note">{{ t.noscript }}</p></noscript>
+<form id="form" class="calc">
+  <div>
+    <div class="fields">
+      <div><label for="people">{{ t.people }}</label><input id="people" type="number" min="1" max="20000" value="40" inputmode="numeric"></div>
+      <div><label for="lunches">{{ t.lunches }}</label><input id="lunches" type="number" min="1" max="23" value="15" inputmode="numeric"></div>
+      <div><label for="price">{{ t.price }}</label><input id="price" type="number" min="1" max="50" step="0.1" value="11" inputmode="decimal"></div>
+    </div>
+    <div class="lever">
+      <label for="subsidy">{{ t.lever }}</label>
+      <output id="shown" for="subsidy"></output>
+      <div class="track" id="track"><input id="subsidy" type="range" min="0" max="1100" step="10" value="780"></div>
+      <ul class="zones">
+        <li><i style="background:var(--aqua)"></i>{{ t.zone_free }}</li>
+        <li><i style="background:var(--orange)"></i>{{ t.zone_tax }}</li>
+        <li><i style="background:var(--red)"></i>{{ t.zone_over }}</li>
+      </ul>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+    <fieldset style="border:0;padding:0;margin:1rem 0 0">
+      <legend style="font-weight:600">{{ t.year }}</legend>
+      {% for y in facts.meal_value_cents %}<label style="display:inline-block;margin-right:1.2rem;font-weight:400"><input type="radio" name="year" value="{{ y }}"{% if y == facts.default_year %} checked{% endif %} style="width:auto"> {{ y }}</label>{% endfor %}
+    </fieldset>
+  </div>
+  <section class="receipt">
+    <h2>{{ t.receipt }}</h2>
+    <dl id="rows"></dl>
+  </section>
+</form>
+<h2>{{ t.good }}</h2>
+<p id="records"></p>
+<p>{{ t.limits }}</p>
+<h2>{{ t.sources }}</h2>
+<p class="small">{{ t.checked }} {{ facts.checked_on }}</p>
+<ul>{% for s in facts.sources %}<li><a href="{{ s.url }}">{{ s.name }}</a><br><span class="small"{% if lang == "de" %} lang="en"{% endif %}>{{ s.fact }}</span></li>{% endfor %}</ul>
+{% endblock %}
+{% block footer %}{{ t.footer }} <a href="https://github.com/rubak714/lunchlever">GitHub</a>{% endblock %}
+{% block script %}
+<script type="application/json" id="data">{{ data | tojson }}</script>
+<script src="../assets/calc.js"></script>
+<script src="../assets/page.js"></script>
+{% endblock %}

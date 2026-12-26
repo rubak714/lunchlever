@@ -7,7 +7,7 @@ from contextlib import closing
 from datetime import date
 from pathlib import Path
 
-from . import ads, evaluate, experiments, pipeline, report, stats, store
+from . import ads, evaluate, experiments, pipeline, report, site, stats, store
 from .app import ROOT, SAMPLE, create_app
 
 
@@ -39,6 +39,10 @@ def weekly(args) -> None:
         store.load(db, args.data)
         monday = args.week or report.last_full_week(db)
         print(report.markdown(report.build(db, experiments.read(ROOT / "experiments"), monday)))
+
+
+def pages(args) -> None:
+    print(f"{len(site.build(ROOT / 'docs', ROOT))} pages written to docs/")
 
 
 def plan(args) -> None:
@@ -94,6 +98,7 @@ def main() -> None:
     sub = command("report", weekly, "print the weekly report")
     sub.add_argument("--data", type=Path, default=SAMPLE)
     sub.add_argument("--week", type=date.fromisoformat, help="the Monday, such as 2026-12-14")
+    command("site", pages, "write the public pages to docs/")
     sub = command("plan", plan, "how much money an experiment needs")
     sub.add_argument("--cost", type=float, required=True, help="euros per result today")
     sub.add_argument("--cheaper", type=int, required=True, help="percent you want to detect")

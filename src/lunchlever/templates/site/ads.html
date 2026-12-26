@@ -1,0 +1,21 @@
+{% extends "site/base.html" %}
+{% block banner %}<p class="sample">Drafts. None of these ads has run, and nobody has paid for them.</p>{% endblock %}
+{% block main %}
+<h1>{{ ads | length }} ad drafts, checked by rules</h1>
+<p class="lead">Claude wrote them. Code checked the length, every number, the wording and near copies. A person still has to choose.</p>
+{% for platform, lang, label in [("LinkedIn", "de", "LinkedIn, German"), ("LinkedIn", "en", "LinkedIn, English"), ("Meta", "de", "Meta, German"), ("Meta", "en", "Meta, English")] %}
+{% set group = ads | selectattr("platform", "equalto", platform) | selectattr("lang", "equalto", lang) | list %}
+{% if group %}
+<h2>{{ label }}</h2>
+<div class="grid">
+{% for ad in group %}
+  <article class="card ad {{ ad.platform }}">
+    <h3 lang="{{ ad.lang }}">{{ ad.headline }}</h3>
+    <p lang="{{ ad.lang }}">{{ ad.text }}</p>
+    <p class="small">{{ ad.id }} · for {{ {"office": "office managers", "hr": "HR", "finance": "finance"}[ad.persona] }} · {{ ad.angle }} · {{ "✕ " ~ ad.problems | join(", ") if ad.problems else "✓ passed" }}</p>
+  </article>
+{% endfor %}
+</div>
+{% endif %}
+{% endfor %}
+{% endblock %}

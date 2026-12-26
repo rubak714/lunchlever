@@ -1,0 +1,22 @@
+{% extends "site/base.html" %}
+{% block main %}
+<h1>Experiments with an end</h1>
+<p class="lead">Hypothesis, setup, budget and metric are written down before the first euro. The verdict comes when the budget is spent, not when the numbers look good.</p>
+{% for e in results %}
+<section class="card" style="margin-bottom:1rem">
+  <h3>{{ e.plan.id }}: {{ e.plan.name }} <span class="chip {{ e.verdict }}">{{ {"scale": "✓ scale", "kill": "✕ kill", "running": "still running"}[e.verdict] }}</span></h3>
+  <p><strong>Hypothesis.</strong> {{ e.plan.hypothesis }}</p>
+  <p><strong>Setup.</strong> {{ e.plan.setup }} Budget €{{ "{:,}".format(e.plan.budget) }}, counted in {{ {"leads": "leads", "qualified": "qualified leads", "meetings": "meetings"}[e.plan.metric] }}.</p>
+  <p><strong>Decision.</strong> {{ e.sentence }}</p>
+</section>
+{% endfor %}
+<h2>What does it cost to know?</h2>
+<p>At €60 per lead, this is the budget for both ads together that finds a real difference in 8 of 10 cases. Small differences are expensive to prove, so I test big ideas first.</p>
+<figure>{{ budget.svg }}
+<details><summary>Show as a table</summary><table><tr><th>New ad is cheaper by</th><th class="n">Leads needed</th><th class="n">Budget</th></tr>{% for r in budget.rows %}<tr><td>{{ r[0] }}</td><td class="n">{{ r[1] }}</td><td class="n">{{ r[2] }}</td></tr>{% endfor %}</table></details></figure>
+<h2>Why not stop at the first good week?</h2>
+<p>I let the computer run 20,000 invented experiments of 10 weeks with two equally good ads. Every “scale” here is a mistake.</p>
+<figure>{{ peeking.svg }}
+<p class="small">Looking every week makes the mistake about three times as often. <a href="https://github.com/rubak714/lunchlever/blob/main/scripts/peeking.py">The simulation</a></p></figure>
+{% endblock %}
+{% block script %}<script src="assets/tip.js"></script>{% endblock %}

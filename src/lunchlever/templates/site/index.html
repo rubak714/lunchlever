@@ -1,0 +1,31 @@
+{% extends "site/base.html" %}
+{% block main %}
+<h1>From an enquiry to a reply a person approves</h1>
+<p class="lead">LunchLever is a growth workbench for an invented lunch supplier. It answers enquiries with sources, offers a cost calculator, and decides experiments by their budget.</p>
+<h2>One enquiry, as the app handles it</h2>
+<p class="small">A recording of the real output for one sample enquiry, read by {{ demo.reader }}. The desk itself runs on your computer.</p>
+<div class="two">
+  <section>
+    <h3>1. They write</h3>
+    <blockquote>{{ message }}</blockquote>
+    <h3 style="margin-top:1.4rem">2. Facts, each with their own words</h3>
+    <table>{% for name, label in [("company_size", "People"), ("location", "Place"), ("days_per_week", "Days a week"), ("diets", "Diets")] %}{% set f = demo.facts[name] %}<tr><th>{{ label }}</th><td>{{ (f.value | join(", ") if name == "diets" else f.value) if f else "not stated" }}</td><td>{% if f %}“{{ f.quote }}”{% endif %}</td></tr>{% endfor %}</table>
+    <h3 style="margin-top:1.4rem">3. Catalogue matches</h3>
+    <table>{% for m in demo.matches %}<tr><td class="id">{{ m.id }}</td><th>{{ products[m.id].name }}</th><td class="small">{{ m.matched | join(", ") }}</td></tr>{% endfor %}</table>
+  </section>
+  <section>
+    <h3>4. A draft with sources</h3>
+    <pre class="draft">{{ demo.draft }}</pre>
+    <h3>5. A person decides</h3>
+    <p>Approve or reject, with a reason for the log. There is no code that sends a message.</p>
+    {% if demo.status == "not_qualified_yet" %}<p class="note">Not finished: the function that says whether facts are missing, <code>qualify_lead()</code>, is still open.</p>{% endif %}
+  </section>
+</div>
+<h2>The other parts</h2>
+<div class="grid tiles">
+  <a class="card tile" href="en/index.html"><h3>Lunch subsidy calculator</h3><p>What a daily subsidy costs in Germany, with the 2027 values and their sources.</p></a>
+  <a class="card tile" href="report.html"><h3>Weekly report</h3><p>Spend, leads and cities, with a warning when the data has a hole.</p></a>
+  <a class="card tile" href="experiments.html"><h3>Experiments</h3><p>Planned before they start and judged once.</p></a>
+  <a class="card tile" href="ads.html"><h3>Ad drafts</h3><p>German and English, checked against the facts.</p></a>
+</div>
+{% endblock %}

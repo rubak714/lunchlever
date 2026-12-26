@@ -1,0 +1,46 @@
+{
+  "checked_on": "2026-12-26",
+  "default_year": "2027",
+  "meal_value_cents": { "2026": 457, "2027": 470 },
+  "top_up_cents": 310,
+  "flat_tax_percent": 25,
+  "soli_per_mille_of_tax": 55,
+  "no_absence_records_up_to": 15,
+  "sources": [
+    {
+      "fact": "A lunch counts as 4.70 euros from 2027",
+      "name": "BMF letter of 11 December 2026, IV C 5 - S 2334/00088/008/011",
+      "url": "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Lohnsteuer/2026-12-11-lohnsteuerliche-behandlung-mahlzeiten-2027.html"
+    },
+    {
+      "fact": "141 euros a month for lunch from 2027, divided by 30",
+      "name": "Bundesgesetzblatt 2026 I Nr. 324",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/324/VO.html"
+    },
+    {
+      "fact": "137 euros a month for lunch in 2026, divided by 30",
+      "name": "Bundesgesetzblatt 2025 I Nr. 377",
+      "url": "https://www.recht.bund.de/bgbl/1/2025/377/VO.html"
+    },
+    {
+      "fact": "The subsidy may exceed the meal value by at most 3.10 euros and never the price; absence records are not needed for up to 15 subsidies a month",
+      "name": "R 8.1 (7) No. 4 LStR, text of the official 2026 handbook (reprint)",
+      "url": "https://www.steuerschroeder.de/steuergesetze/lstr/8.1.7"
+    },
+    {
+      "fact": "25 percent flat tax on daily meals",
+      "name": "Section 40 (2) EStG",
+      "url": "https://www.gesetze-im-internet.de/estg/__40.html"
+    },
+    {
+      "fact": "Solidarity surcharge of 5.5 percent on the tax",
+      "name": "Section 4 SolzG 1995",
+      "url": "https://www.gesetze-im-internet.de/solzg_1995/__4.html"
+    },
+    {
+      "fact": "No social security contributions on flat-taxed meals",
+      "name": "Section 1 (1) No. 3 SvEV",
+      "url": "https://www.gesetze-im-internet.de/svev/__1.html"
+    }
+  ]
+}

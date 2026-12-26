@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install uv
+      - run: uv sync --locked --all-extras --python ${{ matrix.python }}
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest
+      - run: uv run lunchlever check-ads
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up --build --detach lunchlever
+      - name: An enquiry goes through the container
+        run: |
+          curl --silent --fail --retry 20 --retry-delay 1 --retry-all-errors http://localhost:7860/health
+          curl --silent --fail --json '{"id": "ci-1", "message": "Vegan lunch for a team of 30 in Dresden"}' \
+            http://localhost:7860/api/enquiries | jq -e '.state == "waiting" and (.result.draft | contains("P-04"))'

@@ -41,3 +41,11 @@ def test_twins_are_found_only_on_the_same_platform_and_language():
     assert ads.twins([GOOD, twin]) == {"b": "a"}
     assert ads.twins([GOOD, twin | {"platform": "Meta"}]) == {}
     assert ads.review([GOOD, twin])[1]["problems"] == ["nearly the same as a"]
+
+
+def test_the_published_ads_pass_every_rule():
+    from pathlib import Path
+
+    drafts = ads.read(Path(__file__).parent.parent / "ads" / "variants.json")
+    assert len(drafts) == 24
+    assert [ad["id"] for ad in ads.review(drafts) if ad["problems"]] == []

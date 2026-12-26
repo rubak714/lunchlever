@@ -1,0 +1,9 @@
+id = "EXP-01"
+name = "Calculator instead of a PDF guide"
+hypothesis = "A calculator brings leads at least 35 percent cheaper than a PDF guide, because it answers a question about the reader's own team."
+setup = "LinkedIn, Berlin, German. Same audience, same daily budget, same picture. Only the offer is different."
+metric = "leads"
+control = "li-berlin-pdf"
+variant = "li-berlin-calculator"
+start = 2026-09-28
+budget = 10000

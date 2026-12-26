@@ -1,0 +1,9 @@
+id = "EXP-03"
+name = "English instead of German in Hamburg"
+hypothesis = "English ads bring leads at least 30 percent cheaper in Hamburg, because fewer companies advertise in English."
+setup = "LinkedIn, Hamburg. Same audience, same daily budget. The ad and the calculator are in English or in German."
+metric = "leads"
+control = "li-hamburg-german"
+variant = "li-hamburg-english"
+start = 2026-11-23
+budget = 15000

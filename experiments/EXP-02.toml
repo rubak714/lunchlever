@@ -1,0 +1,9 @@
+id = "EXP-02"
+name = "A question instead of a number in the headline"
+hypothesis = "A question brings leads at least 30 percent cheaper than the number 7.80 euros, because it sounds less like an advert."
+setup = "Meta, Munich, German. Same audience, same daily budget, same landing page. Only the headline is different."
+metric = "leads"
+control = "meta-munich-number"
+variant = "meta-munich-question"
+start = 2026-09-28
+budget = 7500

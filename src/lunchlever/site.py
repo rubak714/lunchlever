@@ -7,7 +7,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup, escape
 
-from . import ads, catalogue, experiments, pipeline, report, stats, store, tax
+from . import ads, catalogue, evaluate, experiments, pipeline, report, stats, store, tax
 
 BLUE, ORANGE, INK, LINE = "#257de0", "#f47230", "#12243d", "#cfdcec"
 # Results of scripts/peeking.py. A test runs it again and compares.
@@ -208,6 +208,52 @@ def budget_chart() -> dict:
     return {"svg": bars(data, "Budget needed to find a difference"), "rows": table}
 
 
+def results_picture(root: Path) -> str:
+    """The evaluation as a picture for the README: first run and after one round of fixes."""
+    runs = [
+        evaluate.saved(root / "evals" / "results" / f"rules-{name}.json")
+        for name in ("first-run", "after-one-round")
+    ]
+    rows = [
+        ("Team size", *(r["facts"]["company_size"]["right"] / r["cases"] for r in runs)),
+        ("Place", *(r["facts"]["location"]["right"] / r["cases"] for r in runs)),
+        ("Days a week", *(r["facts"]["days_per_week"]["right"] / r["cases"] for r in runs)),
+        ("Diets", *(r["facts"]["diets"]["right"] / r["cases"] for r in runs)),
+        (
+            "Fitting product",
+            *(hits / of for hits, of in (r["right_product_in_top_3"] for r in runs)),
+        ),
+    ]
+    left, full = 170, 560
+    parts = [
+        '<rect width="840" height="370" rx="14" fill="#fff" stroke="#cfdcec"/>',
+        '<text x="24" y="36" font-size="18" font-weight="700" fill="#12243d">'
+        "How often the rules were right</text>",
+        f'<rect x="24" y="52" width="14" height="14" rx="3" fill="{ORANGE}"/>',
+        '<text x="46" y="64" font-size="14" fill="#4b5d78">first run</text>',
+        f'<rect x="124" y="52" width="14" height="14" rx="3" fill="{BLUE}"/>',
+        '<text x="146" y="64" font-size="14" fill="#4b5d78">after one round of fixes</text>',
+    ]
+    for i, (name, *shares) in enumerate(rows):
+        y = 88 + i * 54
+        parts.append(
+            f'<text x="{left - 14}" y="{y + 25}" font-size="15" fill="#12243d" '
+            f'text-anchor="end">{name}</text>'
+        )
+        for k, (share, colour) in enumerate(zip(shares, (ORANGE, BLUE), strict=True)):
+            top, width = y + k * 21, share * full
+            parts.append(
+                f'<rect x="{left}" y="{top}" width="{width:.1f}" height="19" rx="4" '
+                f'fill="{colour}"/><text x="{left + width + 10:.1f}" y="{top + 15}" '
+                f'font-size="14" font-weight="700" fill="#12243d">{share:.0%}</text>'
+            )
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 370" '
+        'font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" '
+        f'aria-label="How often the rules were right">{"".join(parts)}</svg>\n'
+    )
+
+
 def build(out: Path, root: Path) -> list[Path]:
     env = Environment(
         loader=FileSystemLoader(Path(__file__).parent / "templates"),
@@ -287,4 +333,7 @@ def build(out: Path, root: Path) -> list[Path]:
         "Ad drafts in German and English, checked by rules.",
         ads=ads.review(ads.read(root / "ads" / "variants.json")),
     )
+    picture = out / "images" / "results.svg"
+    picture.parent.mkdir(exist_ok=True)
+    picture.write_text(results_picture(root), encoding="utf-8")
     return written

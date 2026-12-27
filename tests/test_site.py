@@ -19,7 +19,7 @@ def built(tmp_path_factory):
 
 def test_the_published_pages_are_up_to_date(built):
     out, pages = built
-    for page in pages:
+    for page in [*pages, out / "images" / "results.svg"]:
         name = page.relative_to(out)
         assert (DOCS / name).read_text(encoding="utf-8") == page.read_text(encoding="utf-8"), (
             f"{name} is old, run: uv run lunchlever site"

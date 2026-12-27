@@ -13,6 +13,10 @@ def read_cases(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
+def saved(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def run(cases: list[dict], **steps) -> dict:
     """Per fact: right, wrong (another value), missed (stated but not found), invented."""
     counts = {name: Counter(right=0, wrong=0, missed=0, invented=0) for name in FACTS}

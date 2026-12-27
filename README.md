@@ -19,6 +19,8 @@ its ads really bring.**
 > values are real. An AI assistant wrote most of this project, and I say [exactly which parts](docs/AI_ASSISTANCE.md).
 > My own function, [`qualify_lead()`](docs/03-my-contribution.md), is **still open**.
 
+👉 **Try it in the browser:** [calculator, weekly report, experiments and ad drafts](https://rubak714.github.io/lunchlever/)
+
 ## 🌍 The real problem, and who it helps
 
 A company writes: "We are 80 people in Bonn and need lunch three days a week." Somebody has to read this, find the

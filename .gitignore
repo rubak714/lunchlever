@@ -7,3 +7,4 @@ dist/
 out/
 *.db
 .env
+MY_GUIDE.md
